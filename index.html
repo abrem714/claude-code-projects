@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OfficeSpace — Commercial Cleaning Services</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50:  '#EFF7FF',
+              100: '#DBEEFF',
+              200: '#B8DDFF',
+              300: '#7EC0F9',
+              400: '#40A0EF',
+              500: '#1285E8',
+              600: '#0A68C4',
+              700: '#0851A0',
+              800: '#0B3A7A',
+              900: '#0B1F4A',
+              950: '#060F1E',
+            },
+          },
+          fontFamily: {
+            display: ['"DM Serif Display"', 'serif'],
+            body: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; }
+
+    :root {
+      --primary:       #1285E8;
+      --primary-light: #5AB0F0;
+      --primary-dark:  #0851A0;
+      --navy-deep:     #060F1E;
+      --navy:          #0B1F4A;
+      --navy-mid:      #0D2B6E;
+
+      --bg:            #F6F8FC;
+      --bg-alt:        #EDF1FA;
+      --surface:       #FFFFFF;
+      --border:        #DDE4F0;
+
+      --text:          #0B1527;
+      --text-body:     #4A5B72;
+      --text-muted:    #7C8FA8;
+
+      --shadow-sm:  0 1px 3px rgba(11,21,39,0.06), 0 1px 2px rgba(11,21,39,0.04);
+      --shadow-md:  0 4px 16px rgba(11,21,39,0.08), 0 2px 4px rgba(11,21,39,0.04);
+      --shadow-lg:  0 16px 48px rgba(11,21,39,0.10), 0 4px 12px rgba(11,21,39,0.05);
+      --shadow-blue: 0 6px 24px rgba(18,133,232,0.32), 0 2px 6px rgba(18,133,232,0.16);
+
+      --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+    }
+
+    /* Grain */
+    .grain::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      opacity: 0.55;
+      mix-blend-mode: overlay;
+    }
+
+    /* Nav */
+    #nav {
+      transition: background 250ms var(--ease-smooth),
+                  box-shadow 250ms var(--ease-smooth),
+                  padding 250ms var(--ease-smooth);
+    }
+    #nav.scrolled {
+      background: rgba(6,15,30,0.97) !important;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 2px 40px rgba(18,133,232,0.14);
+      padding-top: 12px !important;
+      padding-bottom: 12px !important;
+    }
+    .nav-link {
+      color: rgba(255,255,255,0.6);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      position: relative;
+      padding-bottom: 2px;
+      transition: color 150ms ease;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -1px; left: 0;
+      width: 0; height: 1.5px;
+      background: var(--primary-light);
+      transition: width 250ms var(--ease-spring);
+    }
+    .nav-link:hover { color: #fff; }
+    .nav-link:hover::after { width: 100%; }
+    .nav-link:focus-visible { outline: 2px solid var(--primary-light); outline-offset: 4px; border-radius: 3px; }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--primary);
+      color: #fff;
+      padding: 13px 28px;
+      border-radius: 12px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600; font-size: 15px; letter-spacing: -0.01em;
+      border: none; cursor: pointer; text-decoration: none;
+      box-shadow: var(--shadow-blue);
+      transition: transform 250ms var(--ease-spring),
+                  box-shadow 250ms ease,
+                  background 150ms ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background: #1078D4;
+      box-shadow: 0 10px 36px rgba(18,133,232,0.42), 0 3px 10px rgba(18,133,232,0.2);
+    }
+    .btn-primary:focus-visible { outline: 3px solid var(--primary-light); outline-offset: 3px; }
+    .btn-primary:active { transform: translateY(0); }
+
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent; color: rgba(255,255,255,0.82);
+      padding: 13px 28px; border-radius: 12px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600; font-size: 15px;
+      border: 1.5px solid rgba(255,255,255,0.22);
+      cursor: pointer; text-decoration: none;
+      transition: background 150ms ease, border-color 150ms ease,
+                  transform 250ms var(--ease-spring);
+    }
+    .btn-ghost:hover {
+      background: rgba(255,255,255,0.09);
+      border-color: rgba(255,255,255,0.45);
+      transform: translateY(-2px);
+    }
+    .btn-ghost:focus-visible { outline: 3px solid var(--primary-light); outline-offset: 3px; }
+    .btn-ghost:active { transform: translateY(0); }
+
+    /* Tag */
+    .tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(18,133,232,0.07);
+      color: var(--primary);
+      padding: 5px 14px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 600;
+      letter-spacing: 0.09em; text-transform: uppercase;
+      border: 1px solid rgba(18,133,232,0.16);
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 400ms var(--ease-spring), box-shadow 400ms ease;
+    }
+    .card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+
+    /* Scroll reveal */
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 600ms ease, transform 600ms var(--ease-spring);
+    }
+    [data-reveal="left"]  { transform: translateX(-30px); }
+    [data-reveal="right"] { transform: translateX(30px); }
+    [data-reveal="scale"] { transform: scale(0.93) translateY(10px); }
+    [data-reveal].visible { opacity: 1; transform: none; }
+    [data-delay="1"] { transition-delay: 80ms; }
+    [data-delay="2"] { transition-delay: 160ms; }
+    [data-delay="3"] { transition-delay: 240ms; }
+    [data-delay="4"] { transition-delay: 320ms; }
+    [data-delay="5"] { transition-delay: 400ms; }
+    @media (prefers-reduced-motion: reduce) {
+      [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+    }
+
+    /* Hero entrance */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+    @keyframes fadeIn { from { opacity: 0; transform: translateX(22px) scale(0.98); } to { opacity: 1; transform: none; } }
+    .ha  { animation: fadeUp 680ms var(--ease-spring) both; }
+    .har { animation: fadeIn 740ms var(--ease-spring) both; }
+    .hd0 { animation-delay: 0ms; }
+    .hd1 { animation-delay: 90ms; }
+    .hd2 { animation-delay: 190ms; }
+    .hd3 { animation-delay: 295ms; }
+    .hd4 { animation-delay: 415ms; }
+    .hd5 { animation-delay: 545ms; }
+
+    /* Stats separator */
+    .stat-sep { border-right: 1px solid rgba(255,255,255,0.09); }
+    .stat-sep:last-child { border-right: none; }
+
+    /* Form inputs */
+    .form-field {
+      width: 100%;
+      background: rgba(255,255,255,0.06);
+      border: 1.5px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 13px 16px;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 150ms ease, background 150ms ease, box-shadow 150ms ease;
+    }
+    .form-field::placeholder { color: rgba(255,255,255,0.28); }
+    .form-field:focus {
+      border-color: rgba(90,176,240,0.55);
+      background: rgba(255,255,255,0.09);
+      box-shadow: 0 0 0 3px rgba(18,133,232,0.14);
+    }
+    select.form-field option { background: #0B1F4A; }
+
+    /* Footer links */
+    .fl {
+      color: rgba(255,255,255,0.38);
+      font-size: 14px;
+      text-decoration: none;
+      transition: color 150ms ease;
+    }
+    .fl:hover { color: rgba(255,255,255,0.75); }
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav id="nav" class="fixed top-0 left-0 right-0 z-50 py-5 px-6 lg:px-12"
+     style="background: rgba(6,15,30,0.45); backdrop-filter: blur(14px);">
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+    <a href="#" aria-label="OfficeSpace Home"
+       class="flex items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300">
+      <img src="Brand_Assets/Office Space Logo (ICON).png" alt="" class="h-9 w-auto" />
+      <img src="Brand_Assets/Office space logo.png" alt="OfficeSpace" class="hidden sm:block w-auto" style="height:58px;" />
+    </a>
+    <div class="hidden md:flex items-center gap-8">
+      <a href="#services"     class="nav-link">Services</a>
+      <a href="#why-us"       class="nav-link">Why Us</a>
+      <a href="#process"      class="nav-link">Process</a>
+      <a href="#testimonials" class="nav-link">Reviews</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="tel:+17327784420"
+         class="hidden sm:flex items-center gap-2 text-white/55 text-sm font-medium hover:text-white transition-colors rounded px-2 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.1 19.79 19.79 0 0 1 1.61 4.5 2 2 0 0 1 3.6 2.3h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9.91A16 16 0 0 0 14.09 16l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 17v-.08z"/>
+        </svg>
+        (732) 778-4420
+      </a>
+      <a href="#quote" class="btn-primary" style="padding: 10px 20px; font-size: 14px;">Get a Free Quote</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="relative min-h-screen flex items-center overflow-hidden grain"
+         style="background: linear-gradient(150deg, #060F1E 0%, #0B1F4A 45%, #081830 100%);">
+
+  <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+    <div style="position:absolute; top:-12%; left:-8%; width:720px; height:720px;
+                background: radial-gradient(circle, rgba(18,133,232,0.16) 0%, transparent 65%); border-radius:50%;"></div>
+    <div style="position:absolute; bottom:-18%; right:-4%; width:820px; height:820px;
+                background: radial-gradient(circle, rgba(8,81,160,0.2) 0%, transparent 65%); border-radius:50%;"></div>
+    <div style="position:absolute; top:38%; left:42%; width:480px; height:480px;
+                background: radial-gradient(circle, rgba(18,133,232,0.06) 0%, transparent 70%); border-radius:50%;"></div>
+  </div>
+
+  <div class="relative w-full max-w-7xl mx-auto px-6 lg:px-12 pt-32 pb-24" style="z-index:1;">
+    <div class="grid lg:grid-cols-2 gap-14 items-center">
+
+      <!-- Left -->
+      <div>
+        <div class="ha hd1" style="margin-bottom:22px;">
+          <span class="tag" style="background:rgba(18,133,232,0.15); border-color:rgba(18,133,232,0.28); color:#7EC0F9;">
+            <span style="width:7px; height:7px; border-radius:50%; background:#7EC0F9; display:inline-block;"></span>
+            Commercial Cleaning Experts
+          </span>
+        </div>
+
+        <h1 class="ha hd2 font-display text-white"
+            style="font-size: clamp(46px, 5.8vw, 76px); line-height: 1.06; letter-spacing: -0.02em; margin-bottom:22px;">
+          A Cleaner Space.<br/>
+          <em style="font-style:italic;
+                     background: linear-gradient(95deg, #7EC0F9 0%, #1285E8 65%);
+                     -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">
+            A Better Business.
+          </em>
+        </h1>
+
+        <p class="ha hd3 text-white/58" style="font-size:18px; line-height:1.76; max-width:480px; margin-bottom:38px;">
+          OfficeSpace delivers premium commercial cleaning for gyms, offices, and retail shops — so you can focus on what matters most.
+        </p>
+
+        <div class="ha hd4 flex flex-wrap gap-3" style="margin-bottom:46px;">
+          <a href="#quote" class="btn-primary" style="font-size:16px; padding:16px 34px;">
+            Get a Free Quote
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#services" class="btn-ghost" style="font-size:16px; padding:16px 34px;">View Services</a>
+        </div>
+
+        <!-- Trust row -->
+        <div class="ha hd5 flex flex-wrap items-center gap-6">
+          <div class="flex items-center gap-2.5">
+            <div class="flex -space-x-2.5">
+              <div class="w-9 h-9 rounded-full border-2 flex items-center justify-center text-xs font-bold text-white" style="border-color:#060F1E; background:#1285E8;">A</div>
+              <div class="w-9 h-9 rounded-full border-2 flex items-center justify-center text-xs font-bold text-white" style="border-color:#060F1E; background:#0851A0;">B</div>
+              <div class="w-9 h-9 rounded-full border-2 flex items-center justify-center text-xs font-bold text-white" style="border-color:#060F1E; background:#0B3A7A;">C</div>
+            </div>
+            <div>
+              <div class="text-white font-semibold text-sm">200+ Clients</div>
+              <div class="text-white/38 text-xs">across the region</div>
+            </div>
+          </div>
+          <div class="w-px h-10 bg-white/10 hidden sm:block"></div>
+          <div class="flex items-center gap-2">
+            <div class="flex gap-0.5">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="#FDB820"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="#FDB820"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="#FDB820"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="#FDB820"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="#FDB820"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <div>
+              <div class="text-white font-semibold text-sm">4.9 / 5.0</div>
+              <div class="text-white/38 text-xs">from 80+ reviews</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: hero panel -->
+      <div class="har hd2 hidden lg:block relative">
+        <div class="relative rounded-3xl overflow-visible"
+             style="height:510px;
+                    background: linear-gradient(160deg, rgba(18,133,232,0.09) 0%, rgba(8,81,160,0.05) 100%);
+                    border: 1px solid rgba(18,133,232,0.17);
+                    box-shadow: 0 40px 90px rgba(0,0,0,0.32), 0 8px 24px rgba(18,133,232,0.1);
+                    border-radius: 28px;">
+
+          <div class="absolute inset-0 rounded-3xl pointer-events-none"
+               style="background: radial-gradient(ellipse 65% 55% at 50% 44%, rgba(18,133,232,0.15) 0%, transparent 65%);"></div>
+
+          <!-- Top badge -->
+          <div class="absolute top-6 left-1/2" style="transform:translateX(-50%); z-index:2; white-space:nowrap;">
+            <div class="flex items-center gap-2 px-4 py-2.5 rounded-2xl"
+                 style="background:rgba(6,15,30,0.82); backdrop-filter:blur(14px);
+                        border:1px solid rgba(18,133,232,0.24);">
+              <div class="w-2 h-2 rounded-full bg-emerald-400" style="box-shadow:0 0 8px rgba(52,211,153,0.9);"></div>
+              <span class="text-white text-sm font-semibold">Available 7 Days / Week</span>
+            </div>
+          </div>
+
+          <!-- Logo display -->
+          <div class="absolute inset-0 flex flex-col items-center justify-center" style="padding-top:48px;">
+            <div class="relative" style="margin-bottom:18px;">
+              <div style="position:absolute; inset:-26px; border-radius:50%;
+                          background:radial-gradient(circle, rgba(18,133,232,0.28) 0%, transparent 70%);"></div>
+              <img src="Brand_Assets/Office Space Logo (ICON).png" alt="OfficeSpace icon"
+                   style="height:90px; width:auto; position:relative; filter:drop-shadow(0 8px 28px rgba(18,133,232,0.42));" />
+            </div>
+            <img src="Brand_Assets/Office space logo.png" alt="OfficeSpace"
+                 style="height:104px; width:auto; filter:brightness(1.5) saturate(1.15); margin-bottom:22px;" />
+            <p class="text-center font-display text-white/55"
+               style="font-size:16px; font-style:italic; line-height:1.55; padding:0 36px;">
+              "We don't cut corners,<br/>we clean them."
+            </p>
+          </div>
+
+          <!-- Bottom floating card -->
+          <div class="absolute -bottom-5 -left-7" style="z-index:2;">
+            <div style="background:#fff; border-radius:18px; padding:15px 20px;
+                        box-shadow:0 16px 50px rgba(11,21,39,0.18), 0 4px 12px rgba(18,133,232,0.1);
+                        border:1px solid rgba(18,133,232,0.09);">
+              <div class="flex items-center gap-3">
+                <div style="width:40px; height:40px; border-radius:12px; flex-shrink:0; display:flex; align-items:center; justify-content:center;
+                            background:linear-gradient(135deg,#1285E8,#0851A0);">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+                  </svg>
+                </div>
+                <div>
+                  <div style="font-weight:700; font-size:13px; color:#0B1527; line-height:1.2; margin-bottom:2px;">Satisfaction Guaranteed</div>
+                  <div style="font-size:12px; color:#7C8FA8; font-weight:500;">100% re-clean if not happy</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right floating stat -->
+          <div class="absolute -right-7 top-1/2" style="transform:translateY(-50%); z-index:2;">
+            <div style="background:#fff; border-radius:16px; padding:16px 20px; text-align:center;
+                        box-shadow:0 12px 40px rgba(11,21,39,0.14), 0 3px 8px rgba(18,133,232,0.08);
+                        border:1px solid rgba(18,133,232,0.08);">
+              <div class="font-display" style="font-size:30px; letter-spacing:-0.04em; line-height:1; color:#0B1527;">200+</div>
+              <div style="font-size:10.5px; font-weight:600; color:#7C8FA8; text-transform:uppercase; letter-spacing:0.07em; margin-top:3px;">Happy Clients</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Wave -->
+  <div class="absolute bottom-0 left-0 right-0" aria-hidden="true">
+    <svg viewBox="0 0 1440 56" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="display:block; width:100%; height:56px;">
+      <path d="M0,28 C480,56 960,0 1440,28 L1440,56 L0,56 Z" fill="#F6F8FC"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ═══ TRUST STRIP ═══ -->
+<section class="py-12 px-6 lg:px-12" style="background:#F6F8FC;">
+  <div class="max-w-7xl mx-auto">
+    <p data-reveal class="text-center text-xs font-semibold uppercase tracking-widest mb-8" style="color:var(--text-muted);">
+      Trusted by businesses across the region
+    </p>
+    <div data-reveal data-delay="1" class="flex flex-wrap justify-center items-center gap-x-10 gap-y-4" style="opacity:0.42;">
+      <span class="font-semibold" style="color:var(--text); letter-spacing:-0.02em;">FitZone Gym</span>
+      <span class="w-1 h-1 rounded-full" style="background:var(--border);"></span>
+      <span class="font-semibold" style="color:var(--text); letter-spacing:-0.02em;">Summit Co-Working</span>
+      <span class="w-1 h-1 rounded-full" style="background:var(--border);"></span>
+      <span class="font-semibold" style="color:var(--text); letter-spacing:-0.02em;">The Boutique Shop</span>
+      <span class="w-1 h-1 rounded-full" style="background:var(--border);"></span>
+      <span class="font-semibold" style="color:var(--text); letter-spacing:-0.02em;">Apex Fitness</span>
+      <span class="w-1 h-1 rounded-full" style="background:var(--border);"></span>
+      <span class="font-semibold" style="color:var(--text); letter-spacing:-0.02em;">Main Street Cafe</span>
+      <span class="w-1 h-1 rounded-full" style="background:var(--border);"></span>
+      <span class="font-semibold" style="color:var(--text); letter-spacing:-0.02em;">Meridian Law</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SERVICES ═══ -->
+<section id="services" class="py-24 px-6 lg:px-12" style="background:#fff;">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16">
+      <div data-reveal class="tag mb-5">Our Services</div>
+      <h2 data-reveal data-delay="1" class="font-display"
+          style="font-size:clamp(34px,4vw,54px); line-height:1.08; letter-spacing:-0.02em; color:var(--text); margin-bottom:16px;">
+        Specialized Cleaning for<br/>Every Commercial Space
+      </h2>
+      <p data-reveal data-delay="2" class="mx-auto"
+         style="font-size:17px; line-height:1.76; color:var(--text-body); max-width:480px;">
+        Tailored to your industry — delivering results that leave every space spotless and professional.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-7">
+
+      <!-- Office -->
+      <div data-reveal data-delay="1" class="card overflow-hidden">
+        <div class="relative overflow-hidden" style="height:196px;">
+          <img src="https://placehold.co/480x196/EDF1FA/1285E8?text=Office+Cleaning" alt="Office cleaning" class="w-full h-full object-cover" />
+          <div class="absolute inset-0" style="background:linear-gradient(to top, rgba(11,21,39,0.55) 0%, transparent 55%);"></div>
+          <div class="absolute inset-0" style="background:rgba(18,133,232,0.09); mix-blend-mode:multiply;"></div>
+        </div>
+        <div style="padding:26px 28px 30px;">
+          <div class="flex items-center gap-3 mb-4">
+            <div style="width:42px; height:42px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+                        background:rgba(18,133,232,0.08); border:1px solid rgba(18,133,232,0.15);">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1285E8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+              </svg>
+            </div>
+            <h3 class="font-display" style="font-size:20px; color:var(--text); letter-spacing:-0.02em;">Office Cleaning</h3>
+          </div>
+          <p style="font-size:14.5px; line-height:1.73; color:var(--text-body); margin-bottom:20px;">
+            Keep your workspace productive and professional. Daily, weekly, or custom-schedule deep cleans for any office size.
+          </p>
+          <div style="display:flex; flex-direction:column; gap:9px;">
+            <div class="flex items-center gap-2.5 text-sm" style="color:var(--text-body);">
+              <div style="width:17px; height:17px; border-radius:999px; background:rgba(18,133,232,0.08); border:1.5px solid rgba(18,133,232,0.22); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#1285E8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              Desks, floors &amp; common areas
+            </div>
+            <div class="flex items-center gap-2.5 text-sm" style="color:var(--text-body);">
+              <div style="width:17px; height:17px; border-radius:999px; background:rgba(18,133,232,0.08); border:1.5px solid rgba(18,133,232,0.22); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#1285E8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              Restroom sanitization
+            </div>
+            <div class="flex items-center gap-2.5 text-sm" style="color:var(--text-body);">
+              <div style="width:17px; height:17px; border-radius:999px; background:rgba(18,133,232,0.08); border:1.5px solid rgba(18,133,232,0.22); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#1285E8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              After-hours flexible scheduling
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gym — featured -->
+      <div data-reveal data-delay="2" class="overflow-hidden"
+           style="border-radius:22px;
+                  background:linear-gradient(165deg, #0B1F4A 0%, #0D2B6E 100%);
+                  border:1px solid rgba(18,133,232,0.24);
+                  box-shadow:0 14px 52px rgba(18,133,232,0.22), 0 4px 12px rgba(0,0,0,0.22);
+                  transition:transform 400ms var(--ease-spring), box-shadow 400ms ease;
+                  position:relative;">
+        <div class="absolute top-5 right-5" style="z-index:2;">
+          <span style="background:linear-gradient(135deg,#1285E8,#0851A0); color:#fff;
+                       padding:5px 13px; border-radius:999px; font-size:11.5px; font-weight:700;
+                       box-shadow:0 4px 16px rgba(18,133,232,0.46);">Most Popular</span>
+        </div>
+        <div class="relative overflow-hidden" style="height:196px;">
+          <img src="https://placehold.co/480x196/1285E8/ffffff?text=Gym+Cleaning" alt="Gym cleaning" class="w-full h-full object-cover" />
+          <div class="absolute inset-0" style="background:linear-gradient(to top, rgba(11,21,39,0.88) 0%, transparent 55%);"></div>
+          <div class="absolute inset-0" style="background:rgba(18,133,232,0.14); mix-blend-mode:multiply;"></div>
+        </div>
+        <div style="padding:26px 28px 30px;">
+          <div class="flex items-center gap-3 mb-4">
+            <div style="width:42px; height:42px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+                        background:rgba(18,133,232,0.2); border:1px solid rgba(18,133,232,0.35);">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7EC0F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
+                <line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/>
+              </svg>
+            </div>
+            <h3 class="font-display text-white" style="font-size:20px; letter-spacing:-0.02em;">Gym &amp; Fitness</h3>
+          </div>
+          <p style="font-size:14.5px; line-height:1.73; color:rgba(255,255,255,0.52); margin-bottom:20px;">
+            Hospital-grade disinfectants on all equipment and surfaces. Built for high-traffic, high-sweat environments.
+          </p>
+          <div style="display:flex; flex-direction:column; gap:9px;">
+            <div class="flex items-center gap-2.5 text-sm" style="color:rgba(255,255,255,0.62);">
+              <div style="width:17px; height:17px; border-radius:999px; background:rgba(18,133,232,0.2); border:1.5px solid rgba(126,192,249,0.32); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#7EC0F9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              Equipment &amp; mat disinfection
+            </div>
+            <div class="flex items-center gap-2.5 text-sm" style="color:rgba(255,255,255,0.62);">
+              <div style="width:17px; height:17px; border-radius:999px; background:rgba(18,133,232,0.2); border:1.5px solid rgba(126,192,249,0.32); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#7EC0F9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              Locker rooms &amp; showers
+            </div>
+            <div class="flex items-center gap-2.5 text-sm" style="color:rgba(255,255,255,0.62);">
+              <div style="width:17px; height:17px; border-radius:999px; background:rgba(18,133,232,0.2); border:1.5px solid rgba(126,192,249,0.32); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#7EC0F9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              Odor elimination systems
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Retail -->
+      <div data-reveal data-delay="3" class="card overflow-hidden">
+        <div class="relative overflow-hidden" style="height:196px;">
+          <img src="https://placehold.co/480x196/EDF1FA/0851A0?text=Retail+Cleaning" alt="Retail cleaning" class="w-full h-full object-cover" />
+          <div class="absolute inset-0" style="background:linear-gradient(to top, rgba(11,21,39,0.55) 0%, transparent 55%);"></div>
+          <div class="absolute inset-0" style="background:rgba(18,133,232,0.09); mix-blend-mode:multiply;"></div>
+        </div>
+        <div style="padding:26px 28px 30px;">
+          <div class="flex items-center gap-3 mb-4">
+            <div style="width:42px; height:42px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+                        background:rgba(18,133,232,0.08); border:1px solid rgba(18,133,232,0.15);">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1285E8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/>
+                <path d="M16 10a4 4 0 0 1-8 0"/>
+              </svg>
+            </div>
+            <h3 class="font-display" style="font-size:20px; color:var(--text); letter-spacing:-0.02em;">Retail &amp; Shops</h3>
+          </div>
+          <p style="font-size:14.5px; line-height:1.73; color:var(--text-body); margin-bottom:20px;">
+            First impressions matter. Keep your storefront immaculate — a welcoming space customers love returning to.
+          </p>
+          <div style="display:flex; flex-direction:column; gap:9px;">
+            <div class="flex items-center gap-2.5 text-sm" style="color:var(--text-body);">
+              <div style="width:17px; height:17px; border-radius:999px; background:rgba(18,133,232,0.08); border:1.5px solid rgba(18,133,232,0.22); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#1285E8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              Storefront &amp; window cleaning
+            </div>
+            <div class="flex items-center gap-2.5 text-sm" style="color:var(--text-body);">
+              <div style="width:17px; height:17px; border-radius:999px; background:rgba(18,133,232,0.08); border:1.5px solid rgba(18,133,232,0.22); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#1285E8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              Display area &amp; shelving
+            </div>
+            <div class="flex items-center gap-2.5 text-sm" style="color:var(--text-body);">
+              <div style="width:17px; height:17px; border-radius:999px; background:rgba(18,133,232,0.08); border:1.5px solid rgba(18,133,232,0.22); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#1285E8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              Before/after hours available
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STATS ═══ -->
+<section class="py-20 px-6 lg:px-12 relative overflow-hidden grain"
+         style="background:linear-gradient(135deg, #060F1E 0%, #0B1F4A 100%);">
+  <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+    <div style="position:absolute; top:-40%; right:-5%; width:550px; height:550px;
+                background:radial-gradient(circle, rgba(18,133,232,0.11) 0%, transparent 65%); border-radius:50%;"></div>
+  </div>
+  <div class="max-w-7xl mx-auto relative">
+    <div class="grid grid-cols-2 md:grid-cols-4">
+      <div data-reveal="scale" data-delay="1" class="stat-sep text-center px-6 py-8">
+        <div class="font-display text-white" style="font-size:54px; letter-spacing:-0.04em; line-height:1; margin-bottom:8px;">200+</div>
+        <div style="font-size:12px; font-weight:600; color:rgba(126,192,249,0.6); text-transform:uppercase; letter-spacing:0.08em;">Businesses Served</div>
+      </div>
+      <div data-reveal="scale" data-delay="2" class="stat-sep text-center px-6 py-8">
+        <div class="font-display text-white" style="font-size:54px; letter-spacing:-0.04em; line-height:1; margin-bottom:8px;">5★</div>
+        <div style="font-size:12px; font-weight:600; color:rgba(126,192,249,0.6); text-transform:uppercase; letter-spacing:0.08em;">Average Rating</div>
+      </div>
+      <div data-reveal="scale" data-delay="3" class="stat-sep text-center px-6 py-8">
+        <div class="font-display text-white" style="font-size:54px; letter-spacing:-0.04em; line-height:1; margin-bottom:8px;">7</div>
+        <div style="font-size:12px; font-weight:600; color:rgba(126,192,249,0.6); text-transform:uppercase; letter-spacing:0.08em;">Days a Week</div>
+      </div>
+      <div data-reveal="scale" data-delay="4" class="stat-sep text-center px-6 py-8">
+        <div class="font-display text-white" style="font-size:54px; letter-spacing:-0.04em; line-height:1; margin-bottom:8px;">100%</div>
+        <div style="font-size:12px; font-weight:600; color:rgba(126,192,249,0.6); text-transform:uppercase; letter-spacing:0.08em;">Satisfaction Guaranteed</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WHY US ═══ -->
+<section id="why-us" class="py-24 px-6 lg:px-12" style="background:var(--bg);">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16">
+      <div data-reveal class="tag mb-5">Why OfficeSpace</div>
+      <h2 data-reveal data-delay="1" class="font-display"
+          style="font-size:clamp(32px,4vw,52px); line-height:1.08; letter-spacing:-0.02em; color:var(--text); margin-bottom:16px;">
+        Cleaning Built Around<br/>Your Business
+      </h2>
+      <p data-reveal data-delay="2" class="mx-auto"
+         style="font-size:17px; line-height:1.76; color:var(--text-body); max-width:460px;">
+        We partner with you to create a consistent, reliable standard that reflects the professionalism of your brand.
+      </p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+      <div data-reveal data-delay="1" class="card" style="padding:26px 28px 30px;">
+        <div style="width:46px; height:46px; border-radius:13px; background:linear-gradient(135deg,#1285E8,#0851A0);
+                    display:flex; align-items:center; justify-content:center; margin-bottom:18px;
+                    box-shadow:0 6px 20px rgba(18,133,232,0.32);">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <h4 class="font-semibold mb-2" style="font-size:16px; color:var(--text); letter-spacing:-0.02em;">Vetted &amp; Insured Team</h4>
+        <p style="font-size:14px; line-height:1.72; color:var(--text-body);">Every cleaner is background-checked, trained, and fully insured — total peace of mind on every visit.</p>
+      </div>
+
+      <div data-reveal data-delay="2" class="card" style="padding:26px 28px 30px;">
+        <div style="width:46px; height:46px; border-radius:13px; background:linear-gradient(135deg,#1285E8,#0851A0);
+                    display:flex; align-items:center; justify-content:center; margin-bottom:18px;
+                    box-shadow:0 6px 20px rgba(18,133,232,0.32);">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+          </svg>
+        </div>
+        <h4 class="font-semibold mb-2" style="font-size:16px; color:var(--text); letter-spacing:-0.02em;">Flexible Scheduling</h4>
+        <p style="font-size:14px; line-height:1.72; color:var(--text-body);">Before hours, after hours, weekends — we work around your schedule, not the other way around.</p>
+      </div>
+
+      <div data-reveal data-delay="3" class="card" style="padding:26px 28px 30px;">
+        <div style="width:46px; height:46px; border-radius:13px; background:linear-gradient(135deg,#1285E8,#0851A0);
+                    display:flex; align-items:center; justify-content:center; margin-bottom:18px;
+                    box-shadow:0 6px 20px rgba(18,133,232,0.32);">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+        </div>
+        <h4 class="font-semibold mb-2" style="font-size:16px; color:var(--text); letter-spacing:-0.02em;">Satisfaction Guaranteed</h4>
+        <p style="font-size:14px; line-height:1.72; color:var(--text-body);">Not happy? We re-clean for free. No questions asked — your satisfaction is the only standard that matters.</p>
+      </div>
+
+      <div data-reveal data-delay="1" class="card" style="padding:26px 28px 30px;">
+        <div style="width:46px; height:46px; border-radius:13px; background:linear-gradient(135deg,#1285E8,#0851A0);
+                    display:flex; align-items:center; justify-content:center; margin-bottom:18px;
+                    box-shadow:0 6px 20px rgba(18,133,232,0.32);">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/>
+            <line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
+          </svg>
+        </div>
+        <h4 class="font-semibold mb-2" style="font-size:16px; color:var(--text); letter-spacing:-0.02em;">Custom Cleaning Plans</h4>
+        <p style="font-size:14px; line-height:1.72; color:var(--text-body);">Every business is different. We build a plan around your space, traffic, and specific requirements.</p>
+      </div>
+
+      <div data-reveal data-delay="2" class="card" style="padding:26px 28px 30px;">
+        <div style="width:46px; height:46px; border-radius:13px; background:linear-gradient(135deg,#1285E8,#0851A0);
+                    display:flex; align-items:center; justify-content:center; margin-bottom:18px;
+                    box-shadow:0 6px 20px rgba(18,133,232,0.32);">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+          </svg>
+        </div>
+        <h4 class="font-semibold mb-2" style="font-size:16px; color:var(--text); letter-spacing:-0.02em;">Eco-Friendly Products</h4>
+        <p style="font-size:14px; line-height:1.72; color:var(--text-body);">EPA-certified, environmentally responsible products — safe for your staff, clients, and the planet.</p>
+      </div>
+
+      <div data-reveal data-delay="3" class="card" style="padding:26px 28px 30px;">
+        <div style="width:46px; height:46px; border-radius:13px; background:linear-gradient(135deg,#1285E8,#0851A0);
+                    display:flex; align-items:center; justify-content:center; margin-bottom:18px;
+                    box-shadow:0 6px 20px rgba(18,133,232,0.32);">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <h4 class="font-semibold mb-2" style="font-size:16px; color:var(--text); letter-spacing:-0.02em;">Dedicated Account Manager</h4>
+        <p style="font-size:14px; line-height:1.72; color:var(--text-body);">One point of contact who knows your space, your standards, and your schedule — always.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROCESS ═══ -->
+<section id="process" class="py-24 px-6 lg:px-12" style="background:#fff;">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16">
+      <div data-reveal class="tag mb-5">Our Process</div>
+      <h2 data-reveal data-delay="1" class="font-display"
+          style="font-size:clamp(30px,3.5vw,50px); line-height:1.08; letter-spacing:-0.02em; color:var(--text); margin-bottom:14px;">
+        Clean Spaces in 3 Simple Steps
+      </h2>
+      <p data-reveal data-delay="2" class="mx-auto"
+         style="font-size:17px; line-height:1.76; color:var(--text-body); max-width:400px;">
+        From quote to first clean in as little as 48 hours.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8 relative">
+      <!-- Connectors -->
+      <div class="hidden md:block absolute"
+           style="top:44px; left:calc(16.67% + 44px); right:calc(50% + 44px); height:1.5px;
+                  background:linear-gradient(90deg, rgba(18,133,232,0.5), rgba(18,133,232,0.12));"></div>
+      <div class="hidden md:block absolute"
+           style="top:44px; left:calc(50% + 44px); right:calc(16.67% + 44px); height:1.5px;
+                  background:linear-gradient(90deg, rgba(18,133,232,0.12), rgba(18,133,232,0.5));"></div>
+
+      <div data-reveal data-delay="1" class="text-center">
+        <div class="inline-flex items-center justify-center w-[88px] h-[88px] rounded-2xl mb-6 font-display font-normal text-white text-3xl"
+             style="background:linear-gradient(135deg,#1285E8,#0851A0); box-shadow:0 10px 32px rgba(18,133,232,0.36);">1</div>
+        <h3 class="font-semibold mb-3" style="font-size:17px; color:var(--text); letter-spacing:-0.02em;">Request a Quote</h3>
+        <p class="mx-auto" style="font-size:14.5px; line-height:1.72; color:var(--text-body); max-width:240px;">
+          Fill out our quick form or call us. Tell us about your space, frequency, and any special requirements.
+        </p>
+      </div>
+
+      <div data-reveal data-delay="2" class="text-center">
+        <div class="inline-flex items-center justify-center w-[88px] h-[88px] rounded-2xl mb-6 font-display font-normal text-white text-3xl"
+             style="background:linear-gradient(135deg,#1285E8,#0851A0); box-shadow:0 10px 32px rgba(18,133,232,0.36);">2</div>
+        <h3 class="font-semibold mb-3" style="font-size:17px; color:var(--text); letter-spacing:-0.02em;">Custom Clean Plan</h3>
+        <p class="mx-auto" style="font-size:14.5px; line-height:1.72; color:var(--text-body); max-width:240px;">
+          We create a tailored cleaning plan and schedule around your business hours at a transparent flat rate.
+        </p>
+      </div>
+
+      <div data-reveal data-delay="3" class="text-center">
+        <div class="inline-flex items-center justify-center w-[88px] h-[88px] rounded-2xl mb-6 font-display font-normal text-white text-3xl"
+             style="background:linear-gradient(135deg,#1285E8,#0851A0); box-shadow:0 10px 32px rgba(18,133,232,0.36);">3</div>
+        <h3 class="font-semibold mb-3" style="font-size:17px; color:var(--text); letter-spacing:-0.02em;">Enjoy a Cleaner Space</h3>
+        <p class="mx-auto" style="font-size:14.5px; line-height:1.72; color:var(--text-body); max-width:240px;">
+          Sit back while our team handles the rest. Consistent, reliable cleaning — every single visit.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<section id="testimonials" class="py-24 px-6 lg:px-12" style="background:var(--bg);">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16">
+      <div data-reveal class="tag mb-5">Client Reviews</div>
+      <h2 data-reveal data-delay="1" class="font-display"
+          style="font-size:clamp(30px,3.5vw,50px); line-height:1.08; letter-spacing:-0.02em; color:var(--text);">
+        Trusted by Local Businesses
+      </h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <div data-reveal data-delay="1" class="card" style="padding:28px 30px;">
+        <div class="flex gap-0.5 mb-5">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#FDB820"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#FDB820"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#FDB820"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#FDB820"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#FDB820"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p style="font-size:15px; line-height:1.74; color:var(--text-body); margin-bottom:22px; font-style:italic;">
+          "OfficeSpace has transformed our gym. Members constantly compliment how clean it is, and we've seen higher retention since we started with them. Absolutely worth it."
+        </p>
+        <div class="flex items-center gap-3" style="padding-top:18px; border-top:1px solid var(--border);">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-white text-sm flex-shrink-0"
+               style="background:linear-gradient(135deg,#1285E8,#0851A0);">JM</div>
+          <div>
+            <div class="font-semibold text-sm" style="color:var(--text);">James M.</div>
+            <div class="text-xs" style="color:var(--text-muted);">Owner, Apex Fitness</div>
+          </div>
+        </div>
+      </div>
+
+      <div data-reveal data-delay="2" class="card" style="padding:28px 30px;">
+        <div class="flex gap-0.5 mb-5">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#FDB820"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#FDB820"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#FDB820"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#FDB820"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#FDB820"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p style="font-size:15px; line-height:1.74; color:var(--text-body); margin-bottom:22px; font-style:italic;">
+          "Reliable, professional, and thorough. They come in after hours and our office is spotless every morning. Highly recommend to any office manager looking for a consistent partner."
+        </p>
+        <div class="flex items-center gap-3" style="padding-top:18px; border-top:1px solid var(--border);">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-white text-sm flex-shrink-0"
+               style="background:linear-gradient(135deg,#1285E8,#0851A0);">SR</div>
+          <div>
+            <div class="font-semibold text-sm" style="color:var(--text);">Sarah R.</div>
+            <div class="text-xs" style="color:var(--text-muted);">Office Manager, Summit Co-Working</div>
+          </div>
+        </div>
+      </div>
+
+      <div data-reveal data-delay="3" class="card" style="padding:28px 30px;">
+        <div class="flex gap-0.5 mb-5">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#FDB820"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#FDB820"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#FDB820"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#FDB820"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#FDB820"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p style="font-size:15px; line-height:1.74; color:var(--text-body); margin-bottom:22px; font-style:italic;">
+          "Our boutique has never looked better. Customers always comment on how clean and inviting the store is. OfficeSpace really understands what a retail environment needs."
+        </p>
+        <div class="flex items-center gap-3" style="padding-top:18px; border-top:1px solid var(--border);">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-white text-sm flex-shrink-0"
+               style="background:linear-gradient(135deg,#1285E8,#0851A0);">KL</div>
+          <div>
+            <div class="font-semibold text-sm" style="color:var(--text);">Karen L.</div>
+            <div class="text-xs" style="color:var(--text-muted);">Owner, The Boutique Shop</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ QUOTE ═══ -->
+<section id="quote" class="py-24 px-6 lg:px-12 relative overflow-hidden grain"
+         style="background:linear-gradient(150deg, #060F1E 0%, #0B1F4A 55%, #081830 100%);">
+  <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+    <div style="position:absolute; bottom:-22%; left:-8%; width:620px; height:620px;
+                background:radial-gradient(circle, rgba(18,133,232,0.14) 0%, transparent 65%); border-radius:50%;"></div>
+    <div style="position:absolute; top:-28%; right:-4%; width:520px; height:520px;
+                background:radial-gradient(circle, rgba(8,81,160,0.17) 0%, transparent 65%); border-radius:50%;"></div>
+  </div>
+
+  <div class="max-w-2xl mx-auto relative">
+    <div class="text-center mb-12">
+      <div data-reveal class="tag mb-5" style="background:rgba(18,133,232,0.15); border-color:rgba(18,133,232,0.28); color:#7EC0F9;">
+        Free No-Obligation Quote
+      </div>
+      <h2 data-reveal data-delay="1" class="font-display text-white mb-5"
+          style="font-size:clamp(32px,4.5vw,58px); line-height:1.06; letter-spacing:-0.025em;">
+        Ready for a<br/><em style="font-style:italic;">Cleaner Space?</em>
+      </h2>
+      <p data-reveal data-delay="2" style="font-size:17px; line-height:1.76; color:rgba(255,255,255,0.5);">
+        Tell us about your space and we'll get back to you within 24 hours with a custom quote — no commitment required.
+      </p>
+    </div>
+
+    <div data-reveal data-delay="3"
+         style="background:rgba(255,255,255,0.04); backdrop-filter:blur(16px);
+                border:1px solid rgba(255,255,255,0.09); border-radius:24px; padding:36px 40px;
+                box-shadow:0 24px 64px rgba(0,0,0,0.3);">
+      <form onsubmit="handleSubmit(event)" novalidate style="display:flex; flex-direction:column; gap:14px;">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label style="display:block; font-size:11.5px; font-weight:600; color:rgba(255,255,255,0.4); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:7px;">Your Name</label>
+            <input type="text" placeholder="John Smith" class="form-field" />
+          </div>
+          <div>
+            <label style="display:block; font-size:11.5px; font-weight:600; color:rgba(255,255,255,0.4); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:7px;">Business Name</label>
+            <input type="text" placeholder="Apex Fitness" class="form-field" />
+          </div>
+          <div>
+            <label style="display:block; font-size:11.5px; font-weight:600; color:rgba(255,255,255,0.4); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:7px;">Email Address</label>
+            <input type="email" placeholder="john@business.com" class="form-field" />
+          </div>
+          <div>
+            <label style="display:block; font-size:11.5px; font-weight:600; color:rgba(255,255,255,0.4); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:7px;">Phone Number</label>
+            <input type="tel" placeholder="(732) 778-4420" class="form-field" />
+          </div>
+        </div>
+        <div>
+          <label style="display:block; font-size:11.5px; font-weight:600; color:rgba(255,255,255,0.4); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:7px;">Service Type</label>
+          <select class="form-field" style="appearance:none; cursor:pointer;">
+            <option value="" disabled selected>Select a service...</option>
+            <option>Office Cleaning</option>
+            <option>Gym &amp; Fitness Center</option>
+            <option>Retail &amp; Small Shop</option>
+            <option>Other / Multiple</option>
+          </select>
+        </div>
+        <div>
+          <label style="display:block; font-size:11.5px; font-weight:600; color:rgba(255,255,255,0.4); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:7px;">Tell Us About Your Space</label>
+          <textarea rows="3" placeholder="Square footage, frequency needed, any special requirements..."
+                    class="form-field" style="resize:vertical;"></textarea>
+        </div>
+        <button type="submit" class="btn-primary w-full justify-center mt-1" style="font-size:16px; padding:16px;">
+          Send My Request
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <p class="text-center" style="font-size:13px; color:rgba(255,255,255,0.28);">We respond within 24 hours. No spam, ever.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="py-14 px-6 lg:px-12" style="background:#060F1E; border-top:1px solid rgba(255,255,255,0.05);">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid md:grid-cols-4 gap-10 mb-10 pb-10" style="border-bottom:1px solid rgba(255,255,255,0.06);">
+
+      <div class="md:col-span-2">
+        <div class="flex items-center gap-3 mb-5">
+          <img src="Brand_Assets/Office Space Logo (ICON).png" alt="" class="h-8 w-auto opacity-85" />
+          <img src="Brand_Assets/Office space logo.png" alt="OfficeSpace" class="w-auto opacity-85" style="height:50px;" />
+        </div>
+        <p style="font-size:14px; line-height:1.76; color:rgba(255,255,255,0.36); max-width:290px; margin-bottom:14px;">
+          Professional commercial cleaning for gyms, offices, and small businesses. Reliable, insured, and guaranteed.
+        </p>
+        <p class="font-semibold text-sm" style="color:rgba(255,255,255,0.55); margin-bottom:16px;">Andy Brem — Owner</p>
+        <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:center;">
+          <a href="tel:+17327784420" class="flex items-center gap-2 text-sm font-medium fl" style="color:rgba(126,192,249,0.72);">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.1 19.79 19.79 0 0 1 1.61 4.5 2 2 0 0 1 3.6 2.3h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9.91A16 16 0 0 0 14.09 16l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 17v-.08z"/>
+            </svg>
+            (732) 778-4420
+          </a>
+          <span style="color:rgba(255,255,255,0.15);">·</span>
+          <a href="mailto:hello@officespace.com" class="fl text-sm" style="color:rgba(126,192,249,0.72);">hello@officespace.com</a>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:11px; font-weight:700; color:rgba(255,255,255,0.28); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:16px;">Services</div>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <a href="#services" class="fl">Office Cleaning</a>
+          <a href="#services" class="fl">Gym &amp; Fitness</a>
+          <a href="#services" class="fl">Retail Shops</a>
+          <a href="#quote"    class="fl">Get a Quote</a>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:11px; font-weight:700; color:rgba(255,255,255,0.28); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:16px;">Company</div>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <a href="#why-us"       class="fl">About Us</a>
+          <a href="#testimonials" class="fl">Reviews</a>
+          <a href="#process"      class="fl">How It Works</a>
+          <a href="#quote"        class="fl">Contact</a>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+      <p style="font-size:13px; color:rgba(255,255,255,0.22);">&copy; 2026 OfficeSpace Commercial Cleaning. All rights reserved.</p>
+      <div style="display:flex; gap:20px;">
+        <a href="#" class="fl" style="font-size:13px;">Privacy Policy</a>
+        <a href="#" class="fl" style="font-size:13px;">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 30);
+  }, { passive: true });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -44px 0px' });
+  document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('[type="submit"]');
+    btn.innerHTML = 'Request Sent! ✓';
+    btn.style.background = 'linear-gradient(135deg,#22c55e,#16a34a)';
+    btn.style.boxShadow = '0 6px 24px rgba(34,197,94,0.36)';
+    btn.disabled = true;
+  }
+</script>
+</body>
+</html>
